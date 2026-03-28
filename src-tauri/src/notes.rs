@@ -46,4 +46,20 @@ impl NoteManager {
         fs::rename(self.filepath(filename), self.filepath(new_name))
             .map_err(|e| format!("Failed to rename note: {}", e))
     }
+
+    pub fn get_all(&self) -> Result<Vec<Note>, String> {
+        let mut notes = Vec::new();
+        let entries = fs::read_dir(&self.dir)
+            .map_err(|e| format!("Failed to read notes directory: {}", e))?;
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.extension().map_or(false, |e| e == "md") {
+                let filename = path.file_stem().unwrap().to_string_lossy().to_string();
+                let content = fs::read_to_string(&path)
+                    .map_err(|e| format!("Failed to read note {}: {}", filename, e))?;
+                notes.push(Note { filename, content });
+            }
+        }
+        Ok(notes)
+    }
 }
