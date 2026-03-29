@@ -1,0 +1,19 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+body::before {
+  content: '';
+  inset: 0;
+  position: fixed;
+  z-index: -1;
+  background-color: black;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--bg-opacity, 0.83)), rgba(0, 0, 0, var(--bg-opacity, 0.83))), var(--app-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--bg-blur, 10px));
+  transform: scale(1.1);
+}

@@ -1,4 +1,4 @@
-function App() {
+import './styles/App.css'
 
   return (
     <main className="container">
