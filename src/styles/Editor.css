@@ -1,0 +1,14 @@
+textarea#editor {
+  border: none;
+  color: white;
+  background-color: rgba(0, 0, 0, var(--editor-bg-opacity, 0));
+  display: block;
+  margin: 0 auto;
+  width: 80%;
+  height: 100vh;
+  font-size: 25px;
+}
+
+textarea:focus#editor {
+  outline: none;
+}
