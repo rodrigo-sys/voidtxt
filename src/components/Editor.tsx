@@ -22,35 +22,26 @@ export function Editor() {
   const filenameRef = useRef("")
 
   function onChange(event: ChangeEvent<HTMLTextAreaElement>) {
-    if (filenameRef.current === "") {
+    const value = event.target.value
+
+    if (!filenameRef.current) {
       const timestamp = `${Math.floor(Date.now() / 1000)}`
       filenameRef.current = timestamp
       invoke('create_note', { filename: timestamp })
     }
 
-    const newName = formatName(event.target.value)
-
+    const newName = formatName(value)
     if (newName && newName !== filenameRef.current) {
-      invoke('rename_note', { 
-        filename: filenameRef.current, 
-        newName: newName 
-      })
+      invoke('rename_note', { filename: filenameRef.current, newName })
       filenameRef.current = newName
     }
 
-    invoke('save_note', { 
-      filename: filenameRef.current, 
-      content: event.target.value 
-    })
+    invoke('save_note', { filename: filenameRef.current, content: value })
     
-    setContent(event.target.value)
+    setContent(value)
   }
 
   return (
-    <textarea
-      value={content}
-      onChange={onChange}
-      id='editor'
-    />
+    <textarea value={content} onChange={onChange} id="editor" />
   );
 }
