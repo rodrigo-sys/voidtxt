@@ -1,6 +1,5 @@
 use serde::{Deserialize, Serialize};
 use std::{fs, path::PathBuf};
-use tauri::AppHandle;
 
 #[derive(Serialize, Deserialize)]
 pub struct Note {
