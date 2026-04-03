@@ -1,21 +1,7 @@
-import { useEffect, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { Note } from "../types";
 import "../styles/NoteList.css";
 
-interface Note {
-  filename: string;
-  content: string;
-}
-
-export function NoteList() {
-  const [notes, setNotes] = useState<Note[]>([]);
-
-  useEffect(() => {
-    invoke<Note[]>("get_notes")
-      .then(setNotes)
-      .catch(console.error);
-  }, []);
-
+export function NoteList({ notes }: { notes: Note[] }) {
   return (
     <div className="note-list-container">
       {notes.length === 0 ? (
