@@ -1,7 +1,11 @@
 import { Note } from "../types";
 import "../styles/NoteList.css";
 
-export function NoteList({ notes }: { notes: Note[] }) {
+type NoteListProps = {
+ notes: Note[] 
+}
+
+export function NoteList({ notes }: NoteListProps) {
   return (
     <div className="note-list-container">
       {notes.length === 0 ? (
