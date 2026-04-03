@@ -1,32 +1,8 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import "../styles/Editor.css";
 import { invoke } from '@tauri-apps/api/core';
-
-function toKebabCase(str: string): string {
-  return str
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function formatName(content: string): string {
-  const firstLine = content.split("\n")[0]
-  const withoutHeader = firstLine.replace(/^#+\s*/, '')
-  return toKebabCase(withoutHeader)
-}
-
-function useDebounce<T>(value: T, delay: number) {
-  const [debounced, setDebounced] = useState(value);
-
-  useEffect(() => {
-    const id = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(id);
-  }, [value, delay]);
-
-  return debounced;
-}
+import { useDebounce } from '../hooks/useDebounce';
+import { formatName } from '../utils';
 
 export function Editor() {
   const [content, setContent] = useState("")
