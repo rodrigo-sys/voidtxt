@@ -18,7 +18,7 @@ function App() {
 
       {showList ? <NoteList notes={notes}/> : null}
 
-      <Editor />
+      <Editor note={{filename: '', content: ''}}/>
     </main>
   );
 }

@@ -3,14 +3,21 @@ import "../styles/Editor.css";
 import { invoke } from '@tauri-apps/api/core';
 import { useDebounce } from '../hooks/useDebounce';
 import { formatName } from '../utils';
+import { Note } from "../types";
 
-export function Editor() {
-  const [content, setContent] = useState("")
+type EditorProps = {
+  note: Note
+}
+
+export function Editor({ note }: EditorProps) {
+  const [content, setContent] = useState(note.content)
   const contentDebounced = useDebounce(content, 500)
-  const filenameRef = useRef("")
+  const filenameRef = useRef(note.filename)
+  const hasChangeRef = useRef(false)
 
   useEffect(() => {
-    if (!contentDebounced) return
+    if (!contentDebounced) return;
+    if (!hasChangeRef.current) return;
 
     if (!filenameRef.current) {
       const timestamp = `${Math.floor(Date.now() / 1000)}`
@@ -30,6 +37,7 @@ export function Editor() {
 
   function onChange(event: ChangeEvent<HTMLTextAreaElement>) {
     const value = event.target.value
+    hasChangeRef.current = true;
     setContent(value)
   }
 
