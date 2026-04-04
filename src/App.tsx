@@ -5,10 +5,11 @@ import { NoteList } from './components/NoteList';
 import { useState } from 'react';
 import { useNotes } from './hooks/useNotes';
 import { Note, View } from './types';
+import { emptyNote } from './constants';
 
 function App() {
   const [currentView, setCurrentView] = useState<View>('list');
-  const [currentNote, setCurrentNote] = useState<Note>({ filename: '', content: '' });
+  const [currentNote, setCurrentNote] = useState<Note>(emptyNote);
   const { notes } = useNotes();
 
   (globalThis as any).currentNote = currentNote;
@@ -20,6 +21,10 @@ function App() {
   function onList() {
     setCurrentView(currentView === 'list' ? 'editor' : 'list');
   }
+  function onNew() {
+    setCurrentNote(emptyNote);
+    setCurrentView('editor');
+  }
 
   return (
     <main className="container">
@@ -27,7 +32,7 @@ function App() {
       <Bar
         onList={onList}
         onDelete={() => { }}
-        onNew={() => { }}
+        onNew={onNew}
       />
 
       {currentView === 'list' && <NoteList notes={notes} onSelect={onSelect} />}
