@@ -20,6 +20,7 @@
   user-select: none;
   position: relative;
   box-sizing: border-box;
+  cursor: pointer;
 }
 
 .button-bar::after {
@@ -49,4 +50,9 @@
 .button-bar svg[class*="lucide"] {
   padding-block: 11px 2px;
   padding-inline: 9px;
+}
+
+.button-bar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

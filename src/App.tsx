@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useNotes } from './hooks/useNotes';
 import { Note, View } from './types';
 import { emptyNote } from './constants';
+import { invoke } from '@tauri-apps/api/core';
 
 function App() {
   const [currentView, setCurrentView] = useState<View>('list');
@@ -18,6 +19,7 @@ function App() {
     setCurrentNote(note);
     setCurrentView('editor');
   }
+
   function onList() {
     setCurrentView(currentView === 'list' ? 'editor' : 'list');
   }
@@ -25,14 +27,24 @@ function App() {
     setCurrentNote(emptyNote);
     setCurrentView('editor');
   }
+  async function onDelete() {
+    try {
+      await invoke('delete_note', { filename: currentNote.filename })
+      setCurrentNote(emptyNote);
+    } catch (error) {
+      console.error(error)
+      alert(error)
+    }
+  }
 
   return (
     <main className="container">
 
       <Bar
         onList={onList}
-        onDelete={() => { }}
+        onDelete={onDelete}
         onNew={onNew}
+        deleteDisabled={currentView != 'editor' || !currentNote.filename}
       />
 
       {currentView === 'list' && <NoteList notes={notes} onSelect={onSelect} />}
