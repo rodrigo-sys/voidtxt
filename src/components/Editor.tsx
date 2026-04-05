@@ -42,6 +42,6 @@ export function Editor({ note }: EditorProps) {
   }
 
   return (
-    <textarea value={content} onChange={onChange} id="editor" />
+    <textarea placeholder="[new note]" value={content} onChange={onChange} id="editor" />
   );
 }
