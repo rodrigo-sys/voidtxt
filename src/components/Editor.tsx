@@ -7,9 +7,10 @@ import { Note } from "../types";
 
 type EditorProps = {
   note: Note
+  onNoteCreated?: () => void
 }
 
-export function Editor({ note }: EditorProps) {
+export function Editor({ note, onNoteCreated }: EditorProps) {
   const [content, setContent] = useState(note.content)
   const contentDebounced = useDebounce(content, 500)
   const filenameRef = useRef(note.filename)
@@ -23,6 +24,7 @@ export function Editor({ note }: EditorProps) {
       const timestamp = `${Math.floor(Date.now() / 1000)}`
       filenameRef.current = timestamp
       invoke('create_note', { filename: timestamp })
+        .then(onNoteCreated)
     }
 
     const newName = formatName(contentDebounced)

@@ -11,7 +11,7 @@ import { invoke } from '@tauri-apps/api/core';
 function App() {
   const [currentView, setCurrentView] = useState<View>('list');
   const [currentNote, setCurrentNote] = useState<Note>(emptyNote);
-  const { notes } = useNotes();
+  const { notes, refresh } = useNotes();
 
   (globalThis as any).currentNote = currentNote;
 
@@ -31,6 +31,7 @@ function App() {
     try {
       await invoke('delete_note', { filename: currentNote.filename })
       setCurrentNote(emptyNote);
+      refresh()
     } catch (error) {
       console.error(error)
       alert(error)
@@ -48,7 +49,7 @@ function App() {
       />
 
       {currentView === 'list' && <NoteList notes={notes} onSelect={onSelect} />}
-      {currentView === 'editor' && <Editor key={currentNote.filename} note={currentNote} />}
+      {currentView === 'editor' && <Editor key={currentNote.filename} note={currentNote} onNoteCreated={refresh} />}
     </main>
   );
 }
