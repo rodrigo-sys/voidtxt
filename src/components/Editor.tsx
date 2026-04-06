@@ -7,10 +7,10 @@ import { Note } from "../types";
 
 type EditorProps = {
   note: Note
-  onNoteCreated?: () => void
+  onNoteChange?: (note: Note, ...args: unknown[]) => void
 }
 
-export function Editor({ note, onNoteCreated }: EditorProps) {
+export function Editor({ note, onNoteChange }: EditorProps) {
   const [content, setContent] = useState(note.content)
   const contentDebounced = useDebounce(content, 500)
   const filenameRef = useRef(note.filename)
@@ -24,16 +24,20 @@ export function Editor({ note, onNoteCreated }: EditorProps) {
       const timestamp = `${Math.floor(Date.now() / 1000)}`
       filenameRef.current = timestamp
       invoke('create_note', { filename: timestamp })
-        .then(onNoteCreated)
+        .then(() => onNoteChange?.({ filename: timestamp, content: contentDebounced }))
     }
 
     const newName = formatName(contentDebounced)
     if (newName && newName !== filenameRef.current) {
-      invoke('rename_note', { filename: filenameRef.current, newName })
+      const oldFilename = filenameRef.current
+      invoke('rename_note', { filename: filenameRef.current, newName }).then(() => {
+        onNoteChange?.({ filename: newName, content: contentDebounced }, oldFilename)
+      })
       filenameRef.current = newName
     }
 
     invoke('save_note', { filename: filenameRef.current, content: contentDebounced })
+      .then(() => onNoteChange?.({ filename: filenameRef.current!, content: contentDebounced }))
 
   }, [contentDebounced])
 

@@ -9,9 +9,9 @@ import { emptyNote } from './constants';
 import { invoke } from '@tauri-apps/api/core';
 
 function App() {
-  const [currentView, setCurrentView] = useState<View>('list');
+  const [currentView, setCurrentView] = useState<View>('editor');
   const [currentNote, setCurrentNote] = useState<Note>(emptyNote);
-  const { notes, refresh } = useNotes();
+  const { notes, refresh, updateNote } = useNotes();
 
   (globalThis as any).currentNote = currentNote;
 
@@ -49,7 +49,7 @@ function App() {
       />
 
       {currentView === 'list' && <NoteList notes={notes} onSelect={onSelect} />}
-      {currentView === 'editor' && <Editor key={currentNote.filename} note={currentNote} onNoteCreated={refresh} />}
+      {currentView === 'editor' && <Editor key={currentNote.filename} note={currentNote} onNoteChange={updateNote} />}
     </main>
   );
 }

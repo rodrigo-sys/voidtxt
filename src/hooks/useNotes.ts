@@ -14,9 +14,29 @@ export function useNotes() {
       .finally(() => setLoading(false));
   }, []);
 
+  const updateNote = useCallback((note: Note, ...args: unknown[]) => {
+    const oldFilename = args[0] as string | undefined
+    setNotes(previousNotes => {
+      if (oldFilename) {
+        return previousNotes
+          .filter(n => n.filename !== oldFilename)
+          .concat(note)
+      }
+      
+      const exists = previousNotes.some(n => n.filename === note.filename)
+      if (exists) {
+        return previousNotes.map(n => 
+          n.filename === note.filename ? note : n
+        )
+      }
+      
+      return [...previousNotes, note]
+    })
+  }, []);
+
   useEffect(() => {
     refresh();
   }, []);
 
-  return { notes, loading, error, refresh };
+  return { notes, loading, error, refresh, updateNote };
 }
