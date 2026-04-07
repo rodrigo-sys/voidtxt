@@ -49,7 +49,7 @@ function App() {
       />
 
       {currentView === 'list' && <NoteList notes={notes} onSelect={onSelect} />}
-      {currentView === 'editor' && <Editor key={currentNote.filename} note={currentNote} onNoteChange={updateNote} />}
+      {currentView === 'editor' && <Editor note={currentNote} onNoteChange={updateNote} />}
     </main>
   );
 }

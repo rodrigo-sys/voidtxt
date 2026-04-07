@@ -44,6 +44,14 @@ export function Editor({ note, onNoteChange }: EditorProps) {
     return onNoteChange?.({ filename: filenameRef.current!, content: content});
   }, [])
 
+  useEffect(() => {
+    if (note.filename !== filenameRef.current) {
+      filenameRef.current = note.filename
+      setContent(note.content)
+      hasChangeRef.current = false
+    }
+  }, [note.filename, note.content])
+
   function onChange(event: ChangeEvent<HTMLTextAreaElement>) {
     const value = event.target.value
     hasChangeRef.current = true;
