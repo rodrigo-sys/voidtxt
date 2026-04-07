@@ -7,7 +7,7 @@ import { Note } from "../types";
 
 type EditorProps = {
   note: Note
-  onNoteChange?: (note: Note, ...args: unknown[]) => void
+  onNoteChange?: (note: Note, oldFilename?: string) => void
 }
 
 export function Editor({ note, onNoteChange }: EditorProps) {
