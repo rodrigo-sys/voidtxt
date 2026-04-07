@@ -14,8 +14,7 @@ export function useNotes() {
       .finally(() => setLoading(false));
   }, []);
 
-  const updateNote = useCallback((note: Note, ...args: unknown[]) => {
-    const oldFilename = args[0] as string | undefined
+  const updateNote = useCallback((note: Note, oldFilename?: string) => {
     setNotes(previousNotes => {
       if (oldFilename) {
         return previousNotes
