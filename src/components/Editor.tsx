@@ -41,7 +41,7 @@ export function Editor({ note, onNoteChange }: EditorProps) {
   }, [contentDebounced])
 
   useEffect(() => {
-    return onNoteChange?.({ filename: filenameRef.current!, content: content});
+    return onNoteChange?.({ filename: filenameRef.current!, content: content });
   }, [])
 
   useEffect(() => {

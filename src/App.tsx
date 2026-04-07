@@ -13,11 +13,18 @@ function App() {
   const [currentNote, setCurrentNote] = useState<Note>(emptyNote);
   const { notes, refresh, updateNote } = useNotes();
 
-  (globalThis as any).currentNote = currentNote;
+  if (import.meta.env.DEV) {
+    (globalThis as any).currentNote = currentNote;
+  }
 
   function onSelect(note: Note) {
     setCurrentNote(note);
     setCurrentView('editor');
+  }
+
+  function handleNoteChange(note: Note, oldFilename?: string) {
+    if (oldFilename) { setCurrentNote(note) }
+    updateNote(note, oldFilename);
   }
 
   function onList() {
@@ -49,7 +56,7 @@ function App() {
       />
 
       {currentView === 'list' && <NoteList notes={notes} onSelect={onSelect} />}
-      {currentView === 'editor' && <Editor note={currentNote} onNoteChange={updateNote} />}
+      {currentView === 'editor' && <Editor note={currentNote} onNoteChange={handleNoteChange} />}
     </main>
   );
 }
