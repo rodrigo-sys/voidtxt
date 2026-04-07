@@ -15,7 +15,7 @@ fn save_note(
     state: State<Mutex<NoteManager>>,
     filename: &str,
     content: &str,
-) -> Result<(), String> {
+) -> Result<i64, String> {
     state.lock().unwrap().save(filename, content)
 }
 
