@@ -37,10 +37,8 @@
   display: none;
 }
 
-.button-bar:hover {
-  font-weight: 600;
-  box-shadow: 0 0 8px rgba(100, 100, 255, 0.6);
-  border-color: rgba(100, 100, 255, 0.8);
+.button-bar:hover:not(:disabled) svg {
+  transform: scale(1.2);
 }
 
 .button-bar:active {
