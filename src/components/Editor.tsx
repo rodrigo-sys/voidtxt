@@ -37,9 +37,12 @@ export function Editor({ note, onNoteChange }: EditorProps) {
     }
 
     invoke('save_note', { filename: filenameRef.current, content: contentDebounced })
-      .then(() => onNoteChange?.({ filename: filenameRef.current!, content: contentDebounced }))
 
   }, [contentDebounced])
+
+  useEffect(() => {
+    return onNoteChange?.({ filename: filenameRef.current!, content: content});
+  }, [])
 
   function onChange(event: ChangeEvent<HTMLTextAreaElement>) {
     const value = event.target.value
