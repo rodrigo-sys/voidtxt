@@ -23,8 +23,8 @@ export function Editor({ note, onNoteChange }: EditorProps) {
     if (!filenameRef.current) {
       const timestamp = `${Math.floor(Date.now() / 1000)}`
       filenameRef.current = timestamp
-      invoke('create_note', { filename: timestamp })
-        .then(() => onNoteChange?.({ filename: timestamp, content: contentDebounced }))
+      invoke<Note>('create_note', { filename: timestamp })
+        .then((newNote) => onNoteChange?.(newNote))
     }
 
     const newName = formatName(contentDebounced)
@@ -36,13 +36,16 @@ export function Editor({ note, onNoteChange }: EditorProps) {
       filenameRef.current = newName
     }
 
-    invoke('save_note', { filename: filenameRef.current, content: contentDebounced })
+    invoke<number>('save_note', { filename: filenameRef.current, content: contentDebounced })
+      .then((modified) => {
+        onNoteChange?.({ 
+          filename: filenameRef.current!, 
+          content: contentDebounced,
+          modified 
+        })
+      })
 
   }, [contentDebounced])
-
-  useEffect(() => {
-    return onNoteChange?.({ filename: filenameRef.current!, content: content });
-  }, [])
 
   useEffect(() => {
     if (note.filename !== filenameRef.current) {

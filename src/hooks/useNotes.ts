@@ -7,29 +7,35 @@ export function useNotes() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
+  const sort = useCallback((notes: Note[]) => {
+    return [...notes].sort((a, b) => (b.modified ?? 0) - (a.modified ?? 0));
+  }, []);
+
   const refresh = useCallback(() => {
     return invoke<Note[]>('get_notes')
-      .then(setNotes)
+      .then((notes) => setNotes(sort(notes)))
       .catch((e) => setError(e as Error))
       .finally(() => setLoading(false));
   }, []);
 
   const updateNote = useCallback((note: Note, oldFilename?: string) => {
     setNotes(previousNotes => {
+      let newNotes: Note[];
       if (oldFilename) {
-        return previousNotes
+        newNotes = previousNotes
           .filter(n => n.filename !== oldFilename)
           .concat(note)
+      } else {
+        const exists = previousNotes.some(n => n.filename === note.filename)
+        if (exists) {
+          newNotes = previousNotes.map(n => 
+            n.filename === note.filename ? note : n
+          )
+        } else {
+          newNotes = [...previousNotes, note]
+        }
       }
-      
-      const exists = previousNotes.some(n => n.filename === note.filename)
-      if (exists) {
-        return previousNotes.map(n => 
-          n.filename === note.filename ? note : n
-        )
-      }
-      
-      return [...previousNotes, note]
+      return sort(newNotes);
     })
   }, []);
 
@@ -37,5 +43,5 @@ export function useNotes() {
     refresh();
   }, []);
 
-  return { notes, loading, error, refresh, updateNote };
+  return { notes, loading, error, refresh, updateNote, sort };
 }
