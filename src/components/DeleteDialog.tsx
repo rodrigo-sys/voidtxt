@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import '../styles/DeleteDialog.css'
 
 type DeleteDialogProps = {
   showDialog?: boolean;
@@ -24,20 +25,22 @@ function DeleteDialog({ showDialog = false, onConfirm, onCancel }: DeleteDialogP
 
   return (
     <dialog ref={dialogRef}
+      className="delete-dialog"
       aria-labelledby="dialog-title"
       aria-describedby="dialog-desc"
       onCancel={(e) => { e.preventDefault(); onCancel?.(); }}
     >
-      <p id="dialog-title">Delete note?</p>
-      <p id="dialog-desc">This action cannot be undone.</p>
+      <p id="dialog-title" className="delete-dialog-title">Delete note?</p>
+      <p id="dialog-desc" className="delete-dialog-desc">This action cannot be undone.</p>
 
-      <button type="button" onClick={onConfirm}>
-        confirm
-      </button>
-
-      <button type="button" onClick={onCancel}>
-        cancel
-      </button>
+      <div className="delete-dialog-actions">
+        <button type="button" className="delete-dialog-button delete-dialog-confirm" onClick={onConfirm}>
+          Delete
+        </button>
+        <button type="button" className="delete-dialog-button delete-dialog-cancel" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
 
     </dialog>
   )

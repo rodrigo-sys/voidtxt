@@ -1,0 +1,71 @@
+.delete-dialog {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(128, 0, 128, 0.6);
+  border-radius: 4px;
+  padding: 24px;
+  min-width: 280px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  margin-top: 0;
+  top: 20vh;
+}
+
+.delete-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.delete-dialog-title {
+  margin: 0 0 8px;
+  /* font-size: 1.25em; */
+  font-size: 1.30em;
+  font-weight: 500;
+}
+
+.delete-dialog-desc {
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.28em;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.delete-dialog-button {
+  padding: 10px 20px;
+  font-size: 0.95em;
+  font-weight: 500;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  font-size: 1.10em;
+}
+
+.delete-dialog-button:hover {
+  transform: scale(1.05);
+}
+
+.delete-dialog-button:active {
+  transform: scale(0.95);
+}
+
+.delete-dialog-confirm {
+  background-color: transparent;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+  font-weight: 700;
+}
+
+.delete-dialog-cancel {
+  background-color: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.delete-dialog-cancel:hover {
+  border-color: blue;
+  border-width: 2px;
+  border-style: solid;
+}
