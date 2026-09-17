@@ -1,7 +1,22 @@
-# Tauri + React + Typescript
+# voidtxt
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+A desktop note-taking app built with Tauri + React.
 
-## Recommended IDE Setup
+## Features
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- Create, view, edit, and delete notes
+- Note list sidebar
+- Notes stored locally on your machine
+
+## Development
+
+```sh
+pnpm install
+pnpm tauri dev
+```
+
+## Build
+
+```sh
+pnpm tauri build
+```
